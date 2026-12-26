@@ -1,0 +1,972 @@
+{
+  "version": 1,
+  "source": "simulated",
+  "samples": [
+    {
+      "t_ms": 0,
+      "expected_mps": 0,
+      "encoder_mps": 0,
+      "current_a": 0.2
+    },
+    {
+      "t_ms": 100,
+      "expected_mps": 0.05,
+      "encoder_mps": 0.049,
+      "current_a": 0.257
+    },
+    {
+      "t_ms": 200,
+      "expected_mps": 0.1,
+      "encoder_mps": 0.099,
+      "current_a": 0.307
+    },
+    {
+      "t_ms": 300,
+      "expected_mps": 0.15,
+      "encoder_mps": 0.15,
+      "current_a": 0.353
+    },
+    {
+      "t_ms": 400,
+      "expected_mps": 0.2,
+      "encoder_mps": 0.2,
+      "current_a": 0.41
+    },
+    {
+      "t_ms": 500,
+      "expected_mps": 0.25,
+      "encoder_mps": 0.249,
+      "current_a": 0.481
+    },
+    {
+      "t_ms": 600,
+      "expected_mps": 0.3,
+      "encoder_mps": 0.298,
+      "current_a": 0.553
+    },
+    {
+      "t_ms": 700,
+      "expected_mps": 0.35,
+      "encoder_mps": 0.345,
+      "current_a": 0.606
+    },
+    {
+      "t_ms": 800,
+      "expected_mps": 0.4,
+      "encoder_mps": 0.392,
+      "current_a": 0.635
+    },
+    {
+      "t_ms": 900,
+      "expected_mps": 0.45,
+      "encoder_mps": 0.437,
+      "current_a": 0.662
+    },
+    {
+      "t_ms": 1000,
+      "expected_mps": 0.5,
+      "encoder_mps": 0.483,
+      "current_a": 0.716
+    },
+    {
+      "t_ms": 1100,
+      "expected_mps": 0.55,
+      "encoder_mps": 0.53,
+      "current_a": 0.805
+    },
+    {
+      "t_ms": 1200,
+      "expected_mps": 0.6,
+      "encoder_mps": 0.577,
+      "current_a": 0.901
+    },
+    {
+      "t_ms": 1300,
+      "expected_mps": 0.65,
+      "encoder_mps": 0.627,
+      "current_a": 0.962
+    },
+    {
+      "t_ms": 1400,
+      "expected_mps": 0.7,
+      "encoder_mps": 0.678,
+      "current_a": 0.978
+    },
+    {
+      "t_ms": 1500,
+      "expected_mps": 0.75,
+      "encoder_mps": 0.731,
+      "current_a": 0.979
+    },
+    {
+      "t_ms": 1600,
+      "expected_mps": 0.8,
+      "encoder_mps": 0.786,
+      "current_a": 1.019
+    },
+    {
+      "t_ms": 1700,
+      "expected_mps": 0.85,
+      "encoder_mps": 0.841,
+      "current_a": 1.116
+    },
+    {
+      "t_ms": 1800,
+      "expected_mps": 0.9,
+      "encoder_mps": 0.895,
+      "current_a": 1.238
+    },
+    {
+      "t_ms": 1900,
+      "expected_mps": 0.95,
+      "encoder_mps": 0.948,
+      "current_a": 1.32
+    },
+    {
+      "t_ms": 2000,
+      "expected_mps": 1,
+      "encoder_mps": 0.998,
+      "current_a": 1.333
+    },
+    {
+      "t_ms": 2100,
+      "expected_mps": 1,
+      "encoder_mps": 0.995,
+      "current_a": 1.256
+    },
+    {
+      "t_ms": 2200,
+      "expected_mps": 1,
+      "encoder_mps": 0.991,
+      "current_a": 1.22
+    },
+    {
+      "t_ms": 2300,
+      "expected_mps": 1,
+      "encoder_mps": 0.984,
+      "current_a": 1.257
+    },
+    {
+      "t_ms": 2400,
+      "expected_mps": 1,
+      "encoder_mps": 0.977,
+      "current_a": 1.334
+    },
+    {
+      "t_ms": 2500,
+      "expected_mps": 1,
+      "encoder_mps": 0.97,
+      "current_a": 1.379
+    },
+    {
+      "t_ms": 2600,
+      "expected_mps": 1,
+      "encoder_mps": 0.965,
+      "current_a": 1.352
+    },
+    {
+      "t_ms": 2700,
+      "expected_mps": 1,
+      "encoder_mps": 0.962,
+      "current_a": 1.277
+    },
+    {
+      "t_ms": 2800,
+      "expected_mps": 1,
+      "encoder_mps": 0.962,
+      "current_a": 1.223
+    },
+    {
+      "t_ms": 2900,
+      "expected_mps": 1,
+      "encoder_mps": 0.965,
+      "current_a": 1.24
+    },
+    {
+      "t_ms": 3000,
+      "expected_mps": 1,
+      "encoder_mps": 0.97,
+      "current_a": 1.312
+    },
+    {
+      "t_ms": 3100,
+      "expected_mps": 1,
+      "encoder_mps": 0.977,
+      "current_a": 1.373
+    },
+    {
+      "t_ms": 3200,
+      "expected_mps": 1,
+      "encoder_mps": 0.984,
+      "current_a": 1.367
+    },
+    {
+      "t_ms": 3300,
+      "expected_mps": 1,
+      "encoder_mps": 0.991,
+      "current_a": 1.299
+    },
+    {
+      "t_ms": 3400,
+      "expected_mps": 1,
+      "encoder_mps": 0.995,
+      "current_a": 1.232
+    },
+    {
+      "t_ms": 3500,
+      "expected_mps": 1,
+      "encoder_mps": 0.998,
+      "current_a": 1.228
+    },
+    {
+      "t_ms": 3600,
+      "expected_mps": 1,
+      "encoder_mps": 0.997,
+      "current_a": 1.29
+    },
+    {
+      "t_ms": 3700,
+      "expected_mps": 1,
+      "encoder_mps": 0.994,
+      "current_a": 1.361
+    },
+    {
+      "t_ms": 3800,
+      "expected_mps": 1,
+      "encoder_mps": 0.989,
+      "current_a": 1.376
+    },
+    {
+      "t_ms": 3900,
+      "expected_mps": 1,
+      "encoder_mps": 0.982,
+      "current_a": 1.321
+    },
+    {
+      "t_ms": 4000,
+      "expected_mps": 1,
+      "encoder_mps": 0.975,
+      "current_a": 1.247
+    },
+    {
+      "t_ms": 4100,
+      "expected_mps": 1,
+      "encoder_mps": 0.969,
+      "current_a": 1.221
+    },
+    {
+      "t_ms": 4200,
+      "expected_mps": 1,
+      "encoder_mps": 0.964,
+      "current_a": 1.268
+    },
+    {
+      "t_ms": 4300,
+      "expected_mps": 1,
+      "encoder_mps": 0.962,
+      "current_a": 1.344
+    },
+    {
+      "t_ms": 4400,
+      "expected_mps": 1,
+      "encoder_mps": 0.963,
+      "current_a": 1.38
+    },
+    {
+      "t_ms": 4500,
+      "expected_mps": 1,
+      "encoder_mps": 0.966,
+      "current_a": 1.342
+    },
+    {
+      "t_ms": 4600,
+      "expected_mps": 1,
+      "encoder_mps": 0.972,
+      "current_a": 1.265
+    },
+    {
+      "t_ms": 4700,
+      "expected_mps": 1,
+      "encoder_mps": 0.979,
+      "current_a": 1.221
+    },
+    {
+      "t_ms": 4800,
+      "expected_mps": 1,
+      "encoder_mps": 0.986,
+      "current_a": 1.249
+    },
+    {
+      "t_ms": 4900,
+      "expected_mps": 1,
+      "encoder_mps": 0.992,
+      "current_a": 1.324
+    },
+    {
+      "t_ms": 5000,
+      "expected_mps": 1,
+      "encoder_mps": 0.996,
+      "current_a": 1.377
+    },
+    {
+      "t_ms": 5100,
+      "expected_mps": 1,
+      "encoder_mps": 0.998,
+      "current_a": 1.359
+    },
+    {
+      "t_ms": 5200,
+      "expected_mps": 1,
+      "encoder_mps": 0.997,
+      "current_a": 1.287
+    },
+    {
+      "t_ms": 5300,
+      "expected_mps": 1,
+      "encoder_mps": 0.993,
+      "current_a": 1.227
+    },
+    {
+      "t_ms": 5400,
+      "expected_mps": 1,
+      "encoder_mps": 0.987,
+      "current_a": 1.234
+    },
+    {
+      "t_ms": 5500,
+      "expected_mps": 1,
+      "encoder_mps": 0.98,
+      "current_a": 1.302
+    },
+    {
+      "t_ms": 5600,
+      "expected_mps": 1,
+      "encoder_mps": 0.973,
+      "current_a": 1.368
+    },
+    {
+      "t_ms": 5700,
+      "expected_mps": 1,
+      "encoder_mps": 0.967,
+      "current_a": 1.372
+    },
+    {
+      "t_ms": 5800,
+      "expected_mps": 1,
+      "encoder_mps": 0.963,
+      "current_a": 1.31
+    },
+    {
+      "t_ms": 5900,
+      "expected_mps": 1,
+      "encoder_mps": 0.962,
+      "current_a": 1.238
+    },
+    {
+      "t_ms": 6000,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.57
+    },
+    {
+      "t_ms": 6100,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.503
+    },
+    {
+      "t_ms": 6200,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.526
+    },
+    {
+      "t_ms": 6300,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.617
+    },
+    {
+      "t_ms": 6400,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.692
+    },
+    {
+      "t_ms": 6500,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.683
+    },
+    {
+      "t_ms": 6600,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.597
+    },
+    {
+      "t_ms": 6700,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.514
+    },
+    {
+      "t_ms": 6800,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.51
+    },
+    {
+      "t_ms": 6900,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.589
+    },
+    {
+      "t_ms": 7000,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.677
+    },
+    {
+      "t_ms": 7100,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.695
+    },
+    {
+      "t_ms": 7200,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.625
+    },
+    {
+      "t_ms": 7300,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.532
+    },
+    {
+      "t_ms": 7400,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.501
+    },
+    {
+      "t_ms": 7500,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.561
+    },
+    {
+      "t_ms": 7600,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.657
+    },
+    {
+      "t_ms": 7700,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.7
+    },
+    {
+      "t_ms": 7800,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.651
+    },
+    {
+      "t_ms": 7900,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.556
+    },
+    {
+      "t_ms": 8000,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.501
+    },
+    {
+      "t_ms": 8100,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.537
+    },
+    {
+      "t_ms": 8200,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.631
+    },
+    {
+      "t_ms": 8300,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.697
+    },
+    {
+      "t_ms": 8400,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.673
+    },
+    {
+      "t_ms": 8500,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.582
+    },
+    {
+      "t_ms": 8600,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.508
+    },
+    {
+      "t_ms": 8700,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.518
+    },
+    {
+      "t_ms": 8800,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.604
+    },
+    {
+      "t_ms": 8900,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.686
+    },
+    {
+      "t_ms": 9000,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.689
+    },
+    {
+      "t_ms": 9100,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.611
+    },
+    {
+      "t_ms": 9200,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.522
+    },
+    {
+      "t_ms": 9300,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.505
+    },
+    {
+      "t_ms": 9400,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.575
+    },
+    {
+      "t_ms": 9500,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.668
+    },
+    {
+      "t_ms": 9600,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.698
+    },
+    {
+      "t_ms": 9700,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.638
+    },
+    {
+      "t_ms": 9800,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.543
+    },
+    {
+      "t_ms": 9900,
+      "expected_mps": 1,
+      "encoder_mps": 0,
+      "current_a": 4.5
+    },
+    {
+      "t_ms": 10000,
+      "expected_mps": 1,
+      "encoder_mps": 0.993,
+      "current_a": 1.369
+    },
+    {
+      "t_ms": 10100,
+      "expected_mps": 1,
+      "encoder_mps": 0.988,
+      "current_a": 1.371
+    },
+    {
+      "t_ms": 10200,
+      "expected_mps": 1,
+      "encoder_mps": 0.981,
+      "current_a": 1.308
+    },
+    {
+      "t_ms": 10300,
+      "expected_mps": 1,
+      "encoder_mps": 0.974,
+      "current_a": 1.237
+    },
+    {
+      "t_ms": 10400,
+      "expected_mps": 1,
+      "encoder_mps": 0.968,
+      "current_a": 1.224
+    },
+    {
+      "t_ms": 10500,
+      "expected_mps": 1,
+      "encoder_mps": 0.964,
+      "current_a": 1.281
+    },
+    {
+      "t_ms": 10600,
+      "expected_mps": 1,
+      "encoder_mps": 0.962,
+      "current_a": 1.355
+    },
+    {
+      "t_ms": 10700,
+      "expected_mps": 1,
+      "encoder_mps": 0.963,
+      "current_a": 1.379
+    },
+    {
+      "t_ms": 10800,
+      "expected_mps": 1,
+      "encoder_mps": 0.967,
+      "current_a": 1.33
+    },
+    {
+      "t_ms": 10900,
+      "expected_mps": 1,
+      "encoder_mps": 0.973,
+      "current_a": 1.254
+    },
+    {
+      "t_ms": 11000,
+      "expected_mps": 1,
+      "encoder_mps": 0.98,
+      "current_a": 1.22
+    },
+    {
+      "t_ms": 11100,
+      "expected_mps": 1,
+      "encoder_mps": 0.987,
+      "current_a": 1.26
+    },
+    {
+      "t_ms": 11200,
+      "expected_mps": 1,
+      "encoder_mps": 0.993,
+      "current_a": 1.336
+    },
+    {
+      "t_ms": 11300,
+      "expected_mps": 1,
+      "encoder_mps": 0.997,
+      "current_a": 1.38
+    },
+    {
+      "t_ms": 11400,
+      "expected_mps": 1,
+      "encoder_mps": 0.998,
+      "current_a": 1.35
+    },
+    {
+      "t_ms": 11500,
+      "expected_mps": 1,
+      "encoder_mps": 0.996,
+      "current_a": 1.274
+    },
+    {
+      "t_ms": 11600,
+      "expected_mps": 1,
+      "encoder_mps": 0.992,
+      "current_a": 1.222
+    },
+    {
+      "t_ms": 11700,
+      "expected_mps": 1,
+      "encoder_mps": 0.986,
+      "current_a": 1.242
+    },
+    {
+      "t_ms": 11800,
+      "expected_mps": 1,
+      "encoder_mps": 0.979,
+      "current_a": 1.315
+    },
+    {
+      "t_ms": 11900,
+      "expected_mps": 1,
+      "encoder_mps": 0.972,
+      "current_a": 1.374
+    },
+    {
+      "t_ms": 12000,
+      "expected_mps": 1,
+      "encoder_mps": 0.966,
+      "current_a": 1.365
+    },
+    {
+      "t_ms": 12100,
+      "expected_mps": 1,
+      "encoder_mps": 0.963,
+      "current_a": 1.296
+    },
+    {
+      "t_ms": 12200,
+      "expected_mps": 1,
+      "encoder_mps": 0.962,
+      "current_a": 1.231
+    },
+    {
+      "t_ms": 12300,
+      "expected_mps": 1,
+      "encoder_mps": 0.964,
+      "current_a": 1.229
+    },
+    {
+      "t_ms": 12400,
+      "expected_mps": 1,
+      "encoder_mps": 0.969,
+      "current_a": 1.293
+    },
+    {
+      "t_ms": 12500,
+      "expected_mps": 1,
+      "encoder_mps": 0.975,
+      "current_a": 1.363
+    },
+    {
+      "t_ms": 12600,
+      "expected_mps": 1,
+      "encoder_mps": 0.982,
+      "current_a": 1.376
+    },
+    {
+      "t_ms": 12700,
+      "expected_mps": 1,
+      "encoder_mps": 0.989,
+      "current_a": 1.319
+    },
+    {
+      "t_ms": 12800,
+      "expected_mps": 1,
+      "encoder_mps": 0.994,
+      "current_a": 1.245
+    },
+    {
+      "t_ms": 12900,
+      "expected_mps": 1,
+      "encoder_mps": 0.997,
+      "current_a": 1.222
+    },
+    {
+      "t_ms": 13000,
+      "expected_mps": 1,
+      "encoder_mps": 0.998,
+      "current_a": 1.271
+    },
+    {
+      "t_ms": 13100,
+      "expected_mps": 1,
+      "encoder_mps": 0.995,
+      "current_a": 1.347
+    },
+    {
+      "t_ms": 13200,
+      "expected_mps": 1,
+      "encoder_mps": 0.99,
+      "current_a": 1.38
+    },
+    {
+      "t_ms": 13300,
+      "expected_mps": 1,
+      "encoder_mps": 0.984,
+      "current_a": 1.34
+    },
+    {
+      "t_ms": 13400,
+      "expected_mps": 1,
+      "encoder_mps": 0.977,
+      "current_a": 1.263
+    },
+    {
+      "t_ms": 13500,
+      "expected_mps": 1,
+      "encoder_mps": 0.97,
+      "current_a": 1.22
+    },
+    {
+      "t_ms": 13600,
+      "expected_mps": 1,
+      "encoder_mps": 0.965,
+      "current_a": 1.251
+    },
+    {
+      "t_ms": 13700,
+      "expected_mps": 1,
+      "encoder_mps": 0.962,
+      "current_a": 1.327
+    },
+    {
+      "t_ms": 13800,
+      "expected_mps": 1,
+      "encoder_mps": 0.962,
+      "current_a": 1.378
+    },
+    {
+      "t_ms": 13900,
+      "expected_mps": 1,
+      "encoder_mps": 0.965,
+      "current_a": 1.357
+    },
+    {
+      "t_ms": 14000,
+      "expected_mps": 1,
+      "encoder_mps": 0.971,
+      "current_a": 1.284
+    },
+    {
+      "t_ms": 14100,
+      "expected_mps": 0.95,
+      "encoder_mps": 0.928,
+      "current_a": 1.174
+    },
+    {
+      "t_ms": 14200,
+      "expected_mps": 0.9,
+      "encoder_mps": 0.886,
+      "current_a": 1.132
+    },
+    {
+      "t_ms": 14300,
+      "expected_mps": 0.85,
+      "encoder_mps": 0.842,
+      "current_a": 1.139
+    },
+    {
+      "t_ms": 14400,
+      "expected_mps": 0.8,
+      "encoder_mps": 0.797,
+      "current_a": 1.136
+    },
+    {
+      "t_ms": 14500,
+      "expected_mps": 0.75,
+      "encoder_mps": 0.748,
+      "current_a": 1.078
+    },
+    {
+      "t_ms": 14600,
+      "expected_mps": 0.7,
+      "encoder_mps": 0.698,
+      "current_a": 0.975
+    },
+    {
+      "t_ms": 14700,
+      "expected_mps": 0.65,
+      "encoder_mps": 0.646,
+      "current_a": 0.874
+    },
+    {
+      "t_ms": 14800,
+      "expected_mps": 0.6,
+      "encoder_mps": 0.593,
+      "current_a": 0.815
+    },
+    {
+      "t_ms": 14900,
+      "expected_mps": 0.55,
+      "encoder_mps": 0.54,
+      "current_a": 0.795
+    },
+    {
+      "t_ms": 15000,
+      "expected_mps": 0.5,
+      "encoder_mps": 0.487,
+      "current_a": 0.778
+    },
+    {
+      "t_ms": 15100,
+      "expected_mps": 0.45,
+      "encoder_mps": 0.436,
+      "current_a": 0.73
+    },
+    {
+      "t_ms": 15200,
+      "expected_mps": 0.4,
+      "encoder_mps": 0.386,
+      "current_a": 0.651
+    },
+    {
+      "t_ms": 15300,
+      "expected_mps": 0.35,
+      "encoder_mps": 0.337,
+      "current_a": 0.568
+    },
+    {
+      "t_ms": 15400,
+      "expected_mps": 0.3,
+      "encoder_mps": 0.289,
+      "current_a": 0.506
+    },
+    {
+      "t_ms": 15500,
+      "expected_mps": 0.25,
+      "encoder_mps": 0.242,
+      "current_a": 0.465
+    },
+    {
+      "t_ms": 15600,
+      "expected_mps": 0.2,
+      "encoder_mps": 0.194,
+      "current_a": 0.428
+    },
+    {
+      "t_ms": 15700,
+      "expected_mps": 0.15,
+      "encoder_mps": 0.147,
+      "current_a": 0.377
+    },
+    {
+      "t_ms": 15800,
+      "expected_mps": 0.1,
+      "encoder_mps": 0.099,
+      "current_a": 0.315
+    },
+    {
+      "t_ms": 15900,
+      "expected_mps": 0.05,
+      "encoder_mps": 0.05,
+      "current_a": 0.254
+    },
+    {
+      "t_ms": 16000,
+      "expected_mps": 0,
+      "encoder_mps": 0,
+      "current_a": 0.2
+    }
+  ]
+}

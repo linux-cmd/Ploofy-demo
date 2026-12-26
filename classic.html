@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060a17">
+<title>Ploofy · Robot diagnostics (classic)</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="src/motion.js"></script>
+<script type="module" src="src/ui.js"></script>
+<header><div class="wrap row">
+  <a class="brand" href="./"><svg width="37" height="36" viewBox="0 0 40 40" aria-hidden="true"><path fill="#5b6cff" d="M2 19Q2 9 12 9H28Q38 9 38 19V25Q38 35 28 35H12Q2 35 2 25Z"/><path stroke="#5b6cff" stroke-width="3" d="M20 12V5"/><circle cx="20" cy="5" r="3.5" fill="#2fd39a"/><rect x="8" y="16" width="24" height="12" rx="6" fill="white"/><path stroke="#5b6cff" stroke-width="4" stroke-linecap="round" d="M15 21v2m10-2v2"/></svg>Ploofy</a>
+  <span class="offline">Local mode</span>
+  <button id="import"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 13V2m-5 5 5-5 5 5M3 12v5h14v-5"/></svg>Import JSON</button>
+  <input hidden type="file" id="file" accept=".json">
+</div></header>
+
+
+<main class="wrap" id="app">
+<div class="top row "><h2 class="page-title">Robot diagnostics</h2><span id="source"></span>
+<nav aria-label="Simulated runs"><button data-run="normal">Normal</button><button data-run="motor-stall">Motor stall</button><button data-run="missing-encoder">Missing encoder</button></nav></div>
+<div id="error" role="alert"></div>
+<div class="grid">
+<section class="motion ">
+<div class="row head"><h2>Motion replay</h2><span class="legend expected">Expected <b id="ex"></b></span><span class="legend blue">Observed <b id="ob"></b></span></div>
+<div id="track"><div id="road"><div id="distance"></div><div id="trail"></div><div id="ghost"></div>
+<div id="bot">
+<svg viewBox="0 0 100 80" aria-label="Robot facing right">
+<defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="#687aff"/><stop offset="1" stop-color="#3248dd"/></linearGradient></defs>
+<g fill="#1e2841"><rect x="14" y="2" width="65" height="19" rx="6"/><rect x="14" y="59" width="65" height="19" rx="6"/></g>
+<path stroke="#515c73" stroke-width="9" stroke-dasharray="3 5" d="M20 10H76M20 70H76"/>
+<rect x="6" y="14" width="83" height="52" rx="13" fill="url(#body)" stroke="#273ac1" stroke-width="2"/>
+<rect x="62" y="20" width="21" height="40" rx="10" fill="#15204d"/>
+<path stroke="white" stroke-width="5" stroke-linecap="round" d="M73 30v4m0 12v4"/>
+<path fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M34 31l10 9-10 9"/>
+<path stroke="#ffca73" stroke-width="4" d="M7 27v8m0 10v8"/>
+</svg></div><div id="ticks"></div></div><span id="note"></span><span class="drag-hint" aria-hidden="true">Drag to look around</span></div>
+<div class="controls row"><button id="play" aria-label="Play"></button><button id="reset" aria-label="Restart">↺</button><span id="time"></span><input id="seek" type="range" min="0" value="0" aria-label="Replay time"><select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+</section>
+<section id="report" aria-live="polite"></section>
+</div>
+<section class="signals ">
+<div class="row head"><h2>Sensor signals</h2><div class="key"><span class="legend expected">Expected speed <b id="target"></b></span><span class="legend blue">Encoder speed</span><span class="legend purple">Current</span></div></div>
+<div class="plots"><div class="values"><div>Speed <b id="v"></b>m/s</div><div>Current <b id="a"></b>A</div></div><canvas id="chart" aria-label="Speed and current over time. Use replay time slider to inspect."></canvas></div>
+</section>
+<footer>Ploofy by Abhijay and Aarav Jain. Simulated runs only. Thresholds are illustrative and need calibration for a real drivetrain.</footer>
+</main></html>

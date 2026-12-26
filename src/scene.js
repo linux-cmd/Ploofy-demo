@@ -3,8 +3,8 @@ import * as THREE from '../vendor/three.bundle.min.js'
 export {THREE}
 
 export const palette = {
-  bg: 0x060a17, blue: 0x5b6cff, deep: 0x2b3bc9, orange: 0xff8a3d, purple: 0xb07cff,
-  green: 0x2fd39a, unknown: 0x8a95b8, ink: 0x0f1630, edge: 0x2a3570, ghost: 0xa9b4d6
+  bg: 0x0e1116, blue: 0x5fb39b, deep: 0x2f6b5d, orange: 0xe8ac6c, purple: 0xa7a4e6,
+  green: 0x70d0b1, unknown: 0x8b96a3, ink: 0x13171d, edge: 0x2f3742, ghost: 0xb3c3c8
 }
 
 export function webglAvailable() {
@@ -23,7 +23,8 @@ export function quality() {
   const weak = cores < 4 || memory < 4
   const dpr = devicePixelRatio || 1
   return {
-    dpr: Math.min(dpr, weak ? 1.25 : small ? 1.5 : 2),
+    // Desktops cap at 1.75: bloom at 2x on a high-density laptop screen was the other cause of stutter.
+    dpr: Math.min(dpr, weak ? 1.25 : small ? 1.5 : 1.75),
     bloom: !weak && !small,
     // Phones ground objects with soft contact blobs instead of a shadow map.
     shadows: !weak && !small,
@@ -55,7 +56,7 @@ export function createRenderer(canvas, q, {opaque = false} = {}) {
 }
 
 export function addLights(scene, q, spread = 12) {
-  scene.add(new THREE.HemisphereLight(0x9aa8ff, 0x070b1c, 0.75))
+  scene.add(new THREE.HemisphereLight(0xd3e2e6, 0x10161b, 0.75))
   const key = new THREE.DirectionalLight(0xffffff, 2.1)
   key.position.set(6, 11, 5)
   key.castShadow = q.shadows
@@ -67,10 +68,10 @@ export function addLights(scene, q, spread = 12) {
     key.shadow.radius = 3
   }
   scene.add(key, key.target)
-  const rim = new THREE.DirectionalLight(0xc25cff, 1.7)
+  const rim = new THREE.DirectionalLight(0x70d0b1, 1.2)
   rim.position.set(-8, 4, -9)
   scene.add(rim)
-  const warm = new THREE.PointLight(0xff9a5c, 6, 18, 2)
+  const warm = new THREE.PointLight(0xe8ac6c, 5, 18, 2)
   warm.position.set(4, 3, 6)
   scene.add(warm)
   return {key, rim, warm}
@@ -85,7 +86,7 @@ export function makeGround(size = 90, fade = 34) {
   group.add(shadow)
   const grid = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false,
-    uniforms: {uColor: {value: new THREE.Color(0x4d5cff)}, uColor2: {value: new THREE.Color(0xd04fe0)}, uFade: {value: fade}, uTime: {value: 0}},
+    uniforms: {uColor: {value: new THREE.Color(0x4f9c87)}, uColor2: {value: new THREE.Color(0x6f7f99)}, uFade: {value: fade}, uTime: {value: 0}},
     vertexShader: 'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
     fragmentShader: `uniform vec3 uColor,uColor2;uniform float uFade;uniform float uTime;varying vec3 vW;
       float grid(vec2 p,float s){vec2 q=p/s;vec2 g=abs(fract(q-.5)-.5)/fwidth(q);return 1.-min(min(g.x,g.y),1.);}
@@ -112,7 +113,7 @@ export function makeDust(count, radius = 26) {
   const geo = new THREE.BufferGeometry()
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
   const points = new THREE.Points(geo, new THREE.PointsMaterial({
-    color: 0x8f9cff, size: 0.05, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending
+    color: 0x8fd8bf, size: 0.05, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending
   }))
   points.userData.tick = (t, dt) => {
     const a = geo.attributes.position
@@ -152,7 +153,7 @@ export function makeGlow(color, size = 1) {
 }
 
 // Flat text sprite. Kept small so many can share a scene.
-export function makeText(text, {size = 0.32, color = '#aab4d8', weight = 600} = {}) {
+export function makeText(text, {size = 0.32, color = '#b3bcc6', weight = 600} = {}) {
   const c = document.createElement('canvas'), g = c.getContext('2d')
   const px = 64
   g.font = weight + ' ' + px + 'px "Segoe UI", system-ui, sans-serif'
@@ -176,9 +177,9 @@ function treadTexture() {
   c.width = 128
   c.height = 16
   const g = c.getContext('2d')
-  g.fillStyle = '#161d33'
+  g.fillStyle = '#151920'
   g.fillRect(0, 0, 128, 16)
-  g.fillStyle = '#3a4566'
+  g.fillStyle = '#2f3742'
   for (let x = 0; x < 128; x += 16) g.fillRect(x, 0, 7, 16)
   const tex = new THREE.CanvasTexture(c)
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping
@@ -236,8 +237,8 @@ export function makeRobot({ghost = false, halo: withHalo = true, eyeGlow = false
   const treadMat = mat({color: 0xffffff, map: tread, roughness: 0.85, metalness: 0.1})
   for (const z of [-0.4, 0.4]) add(G.tread, treadMat, 0, 0.15, z)
   add(G.shell, mat({color: palette.blue, roughness: 0.3, metalness: 0.35}), 0, 0.42, 0)
-  add(G.visor, mat({color: 0x111a44, roughness: 0.08, metalness: 0.7, envMapIntensity: 1.6}), 0.48, 0.44, 0)
-  const eyeMat = mat({color: 0xffffff, emissive: 0xdfe5ff, emissiveIntensity: 2.4})
+  add(G.visor, mat({color: 0x141a20, roughness: 0.08, metalness: 0.7, envMapIntensity: 1.6}), 0.48, 0.44, 0)
+  const eyeMat = mat({color: 0xffffff, emissive: 0xe2e6ea, emissiveIntensity: 2.4})
   const eyes = [-0.11, 0.11].map(z => add(G.eye, eyeMat, 0.535, 0.46, z))
   const amber = mat({color: 0xffc56b, emissive: 0xffb34d, emissiveIntensity: 2.2})
   for (const z of [-0.2, 0.2]) add(G.lamp, amber, -0.5, 0.42, z)
@@ -248,7 +249,7 @@ export function makeRobot({ghost = false, halo: withHalo = true, eyeGlow = false
   const antenna = new THREE.Group()
   antenna.position.set(-0.05, 0.64, 0)
   body.add(antenna)
-  add(G.mast, mat({color: 0x3242c6, roughness: 0.3, metalness: 0.5}), 0, 0.16, 0, antenna)
+  add(G.mast, mat({color: 0x3a7d6c, roughness: 0.3, metalness: 0.5}), 0, 0.16, 0, antenna)
   const lightMat = ghost ? mat() : new THREE.MeshBasicMaterial({color: palette.green, toneMapped: false})
   if (!ghost) mats.push(lightMat)
   const bulb = add(G.bulb, lightMat, 0, 0.34, 0, antenna)
@@ -256,7 +257,7 @@ export function makeRobot({ghost = false, halo: withHalo = true, eyeGlow = false
   if (halo) { halo.position.copy(bulb.position); antenna.add(halo) }
   // Soft glow sprites over the eyes, for screens that skip the bloom pass.
   const eyeGlows = ghost || !eyeGlow ? [] : eyes.map(e => {
-    const g = makeGlow(0xdfe5ff, 0.26)
+    const g = makeGlow(0xe2e6ea, 0.26)
     g.material.opacity = 0.75
     g.position.copy(e.position).x += 0.02
     body.add(g)
@@ -264,7 +265,7 @@ export function makeRobot({ghost = false, halo: withHalo = true, eyeGlow = false
   })
 
   if (ghost) {
-    const lines = new THREE.LineBasicMaterial({color: 0xc9d2f2, transparent: true, opacity: 0.85, depthWrite: false})
+    const lines = new THREE.LineBasicMaterial({color: 0xd0d8de, transparent: true, opacity: 0.85, depthWrite: false})
     for (const p of parts) {
       const e = new THREE.LineSegments(new THREE.EdgesGeometry(p.geometry, 30), lines)
       e.position.copy(p.position)
@@ -342,20 +343,20 @@ export function makeLane({length = 14, metres = 14, step = 2, label, width = 1.5
     group.add(e)
   }
   const dash = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x0 - 0.6, 0.014, 0), new THREE.Vector3(-x0 + 0.6, 0.014, 0)]),
-    new THREE.LineDashedMaterial({color: 0x56628c, dashSize: 0.22, gapSize: 0.18}))
+    new THREE.LineDashedMaterial({color: 0x5f6b78, dashSize: 0.22, gapSize: 0.18}))
   dash.computeLineDistances()
   group.add(dash)
-  const tickMat = new THREE.MeshBasicMaterial({color: 0x56628c})
+  const tickMat = new THREE.MeshBasicMaterial({color: 0x5f6b78})
   for (let m = 0; m <= metres + 1e-9; m += step) {
     const tk = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.01, 0.22), tickMat)
     tk.position.set(toX(m), 0.014, width / 2 - 0.11)
     group.add(tk)
-    const t = makeText(Number(m.toFixed(1)) + ' m', {size: textSize, color: '#7f8ab0'})
+    const t = makeText(Number(m.toFixed(1)) + ' m', {size: textSize, color: '#8b96a3'})
     t.position.set(toX(m), 0.12, width / 2 + 0.22)
     group.add(t)
   }
   if (label) {
-    const t = makeText(label, {size: 0.26, color: '#c9d1f5', weight: 700})
+    const t = makeText(label, {size: 0.26, color: '#d0d8de', weight: 700})
     t.position.set(x0 - 0.9 - t.scale.x / 2, 0.2, 0)
     group.add(t)
   }
@@ -374,7 +375,7 @@ export function makeLane({length = 14, metres = 14, step = 2, label, width = 1.5
     update(expected, observed, lastKnown) {
       const end = observed ?? lastKnown ?? 0
       set(trail, toX(0), toX(end))
-      trail.material.color.set(observed === null ? 0x4a557c : palette.blue).multiplyScalar(observed === null ? 1 : 1.4)
+      trail.material.color.set(observed === null ? 0x545f6b : palette.blue).multiplyScalar(observed === null ? 1 : 1.4)
       set(gap, toX(end), toX(expected))
       gap.visible = gap.visible && expected - end > 0.08
       gap.material.opacity = observed === null ? 0.35 : 0.95

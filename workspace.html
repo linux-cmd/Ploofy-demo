@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0e1116">
+  <title>Ploofy — Drive diagnostics</title>
+  <link rel="stylesheet" href="workspace.css">
+  <script type="module" src="src/workspace.js"></script>
+</head>
+<body>
+<header class="app-header">
+  <div class="header-inner">
+    <a class="brand" href="workspace.html" aria-label="Ploofy workspace">
+      <svg aria-hidden="true" viewBox="0 0 40 40" width="32" height="32"><rect x="1" y="1" width="38" height="38" rx="10" fill="#c9f1df"/><path d="M9 22v-7.5h8.5a6.5 6.5 0 0 1 0 13H13m14-12.5v12.5m-18-5h8.5a1.5 1.5 0 0 0 0-3H13" fill="none" stroke="#132a25" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span>ploofy<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="app-nav" aria-label="Views">
+      <a href="workspace.html" aria-current="page">Workspace</a>
+      <a href="film.html">3D film <span aria-hidden="true">↗</span></a>
+      <a href="classic.html">Classic</a>
+    </nav>
+    <div class="header-status"><span class="status-dot"></span> Local analysis <span class="header-divider"></span><span class="mono">V1</span></div>
+  </div>
+</header>
+<main class="workspace">
+  <div class="workspace-heading">
+    <div><div class="eyebrow"><span>TELEMETRY</span><span class="slash">/</span> DRIVE SYSTEM</div>
+      <h1>Drive diagnostics<span class="heading-dot">.</span></h1>
+      <p>Replay the run. Inspect the signals. Understand the evidence.</p>
+    </div>
+    <div class="actions">
+      <button id="import" class="secondary" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10m-4-4 4 4 4-4M3.5 13v4h13v-4"/></svg> Import JSON</button>
+      <button id="save-report" class="primary" type="button" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l4 4V17H5zM12 2.5V7h4M8 11h5M8 14h5"/></svg> Save report</button>
+    </div>
+    <input hidden type="file" id="file" accept=".json,application/json">
+  </div>
+  <div id="error" class="message error" role="alert" hidden></div>
+  <div id="notice" class="sr" role="status" aria-live="polite"></div>
+  <div class="run-bar">
+    <div class="run-controls">
+      <span class="mini-label">DEMO RUN</span>
+      <div class="segmented" role="group" aria-label="Example telemetry">
+        <button data-run="normal" type="button" aria-pressed="false"><span class="run-dot normal"></span>Normal</button>
+        <button data-run="motor-stall" type="button" aria-pressed="false"><span class="run-dot stall"></span>Motor stall</button>
+        <button data-run="missing-encoder" type="button" aria-pressed="false"><span class="run-dot missing"></span>Encoder dropout</button>
+      </div>
+    </div>
+    <div class="capture-meta"><span id="source" class="source">Loading…</span><span id="capture">—</span></div>
+  </div>
+  <div class="work-grid">
+    <div class="visual-column">
+      <section class="panel replay" aria-label="Motion replay">
+        <div class="panel-header">
+          <div class="panel-title"><span class="section-id mono">01</span><div><h2>Motion replay</h2><p id="run-title">Motor stall</p></div></div>
+          <div class="view-tools">
+            <span id="viewport-mode" class="mono view-label">3D VIEW</span>
+            <div class="view-switch" role="group" aria-label="Camera view">
+              <button type="button" id="iso" aria-pressed="true" disabled>Iso</button><button type="button" id="top" aria-pressed="false" disabled>Top</button>
+            </div>
+            <button id="motion" class="icon-text" type="button" aria-pressed="true" title="Toggle animation">Motion on</button>
+          </div>
+        </div>
+        <div class="viewport" id="viewport">
+          <div class="view-caption">
+            <span id="cursor-state" class="cursor-state">Loading run…</span>
+            <span class="scene-label mono">FORWARD AXIS / METRES</span>
+          </div>
+          <div id="scene" aria-label="Robot position replay">
+            <div id="fallback-track" class="fallback-track" aria-label="Two-dimensional robot position fallback">
+              <div class="track-line"></div><div id="fallback-trail" class="trail-line"></div>
+              <div id="fallback-gap" class="gap-line"></div>
+              <div id="fallback-ghost" class="flat-ghost" title="Commanded position"></div>
+              <div id="fallback-bot" class="flat-bot" title="Encoder-estimated position"><svg viewBox="0 0 40 30" aria-hidden="true"><rect x="2" y="1" width="36" height="7" rx="3" fill="#252d34"/><rect x="2" y="22" width="36" height="7" rx="3" fill="#252d34"/><rect x="5" y="5" width="30" height="20" rx="6" fill="#87d4bd"/><path d="M19 9l7 6-7 6" fill="none" stroke="#152c26" stroke-width="3"/></svg></div>
+              <div id="ticks" class="track-ticks"></div>
+            </div>
+          </div>
+          <div class="view-legend">
+            <span><i class="solid-key"></i>Encoder estimate</span>
+            <span><i class="ghost-key"></i>Commanded position</span>
+            <span><i class="gap-key"></i>Position gap</span>
+          </div>
+          <span id="drag-hint" class="drag-hint" hidden>Drag to rotate · Iso / Top</span>
+        </div>
+        <div class="metrics">
+          <div><span>Commanded distance</span><strong id="ex">—</strong></div>
+          <div><span>Encoder estimate</span><strong id="ob">—</strong></div>
+          <div><span>Position difference</span><strong id="position-gap">—</strong></div>
+          <div><span>Motor current</span><strong id="a">—</strong></div>
+        </div>
+        <div class="transport">
+          <button id="play" class="transport-play" type="button" aria-label="Play" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path id="play-icon" d="M7 4l9 6-9 6z"/></svg></button>
+          <button id="reset" type="button" class="reset" aria-label="Restart replay" title="Restart replay"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6H2V3m0 3 4-3a7 7 0 1 1-3 10"/></svg></button>
+          <output id="time" class="mono">— / —</output>
+          <input id="seek" type="range" min="0" max="160" value="0" disabled aria-label="Replay time">
+          <label class="speed-label">Speed <select id="speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+        </div>
+      </section>
+      <section class="panel signals" aria-label="Signal traces">
+        <div class="panel-header">
+          <div class="panel-title"><span class="section-id mono">02</span><div><h2>Signal traces</h2><p>Drag the plot or scrub the timeline to inspect a sample.</p></div></div>
+          <div class="chart-legend"><span><i class="dash-key"></i>Command</span><span><i class="solid-key"></i>Encoder</span><span><i class="current-key"></i>Current</span><span><i class="band-key"></i>Alert window</span></div>
+        </div>
+        <div class="plot-row">
+          <div class="plot-values"><div><span>Speed <small>m/s</small></span><strong id="v">—</strong><span id="target">Command —</span></div><div><span>Current <small>A</small></span><strong id="amps">—</strong></div></div>
+          <canvas id="chart" aria-label="Commanded and encoder speed in metres per second and motor current in amperes; alert windows shaded. Use replay time to inspect." role="img"></canvas>
+        </div>
+      </section>
+    </div>
+    <aside class="inspector-column" aria-label="Analysis and fault simulation">
+      <section class="panel finding" id="report">
+        <div class="panel-header"><div class="panel-title"><span class="section-id mono">03</span><div><h2>Diagnostic evidence</h2><p id="engine">Persistence rules v1</p></div></div><span id="badge" class="badge">—</span></div>
+        <div class="finding-body">
+          <div class="finding-status" id="finding-status">RUN ANALYSIS</div>
+          <h3 id="title">Loading analysis…</h3>
+          <div id="events" class="event-list" aria-label="Alert windows"></div>
+          <div id="confirmation" class="confirmation" hidden>
+            <div class="evidence-timing"><div><span>Onset</span><strong id="onset">—</strong></div><div><span>Confirmed</span><strong id="confirmed">—</strong></div><div><span>Last flagged</span><strong id="offset">—</strong></div></div>
+            <div id="rule" class="rule-line"><span>Rule</span><strong id="rule-name">—</strong></div>
+          </div>
+          <p id="detail" class="detail">Choose a run to inspect the detector output.</p>
+          <div class="next-check"><span class="mini-label">SUGGESTED CHECK</span><p id="check">—</p></div>
+          <p class="limit-note"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5m0-8v1"/></svg> Signal patterns, not confirmed mechanical causes.</p>
+        </div>
+      </section>
+      <section class="panel lab" aria-label="Fault simulator">
+        <div class="panel-header"><div class="panel-title"><span class="section-id mono">04</span><div><h2>Fault simulator</h2><p>Inject a fault into a synthetic drive.</p></div></div><span class="lab-tag">LAB</span></div>
+        <form id="sim-form" class="lab-body">
+          <label>Fault<select id="fault"><option value="motor-stall">Motor stall</option><option value="missing-encoder">Encoder dropout</option></select></label>
+          <div class="lab-fields"><label>Onset<select id="fault-start"><option value="3">3 s</option><option value="6" selected>6 s</option><option value="9">9 s</option></select></label>
+            <label>Duration<select id="fault-length"><option value="1">1 s</option><option value="2">2 s</option><option value="4" selected>4 s</option></select></label></div>
+          <button class="lab-run" type="submit"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h4l3-6 3 12 2-6h2"/></svg> Run simulation</button>
+          <div class="lab-note">16-second forward drive · generated locally</div>
+        </form>
+      </section>
+      <section class="capture-note"><div class="mini-label">ABOUT THE DATA</div><p>Included captures are simulated. Recorded status is self-declared by the log. Imports stay in memory; no upload or physical-robot validation.</p></section>
+    </aside>
+  </div>
+  <footer><span>Built for Syntax Hacks · Abhijay &amp; Aarav Jain</span><span>Keyboard: <kbd>K</kbd> play · <kbd>J</kbd>/<kbd>L</kbd> step · <kbd>R</kbd> report</span></footer>
+  <noscript><p>JavaScript is needed for replay. See the <a href="classic.html">classic dashboard</a> when scripting is available.</p></noscript>
+</main>
+</body>
+</html>

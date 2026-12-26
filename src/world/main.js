@@ -5,7 +5,7 @@ import {THREE, palette, quality, createRenderer, addLights, addEnvironment, make
 import {analyze, findings} from '../analyze.js'
 import {motion} from '../motion.js'
 import {Text3D, loadFonts} from './text3d.js'
-import {C, Button, lane3d, chartWall, pulseRing, slab} from './kit.js'
+import {C, Button, lane3d, chartWall, pulseRing, slab, Label} from './kit.js'
 import {downloadReport} from '../report.js'
 import {createDeck} from './deck.js'
 import {fxTime, lightPool, contactShadow, glowCard, makeSky, starLayers, sparks, sweep} from './fx.js'
@@ -15,8 +15,21 @@ const canvas = document.getElementById('world')
 const live = document.getElementById('live')
 const say = text => { if (live.textContent !== text) live.textContent = text }
 
-if (!webglAvailable()) location.replace('classic.html')
-else boot().catch(err => { console.error(err); location.replace('classic.html') })
+// On the home page the film is an intro that hands off into the workstation when it ends.
+const HANDOFF = document.documentElement.dataset.handoff || ''
+const fallbackPage = HANDOFF || 'classic.html'
+if (!webglAvailable()) location.replace(fallbackPage)
+// People who ask for reduced motion skip the intro and land straight in the workstation.
+else if (HANDOFF && motion.reduced) location.replace(HANDOFF)
+else boot().catch(err => { console.error(err); location.replace(fallbackPage) })
+
+let leaving = false
+export function handoff() {
+  if (!HANDOFF || leaving) return
+  leaving = true
+  document.documentElement.classList.add('leaving')
+  setTimeout(() => location.assign(HANDOFF), motion.reduced ? 0 : 650)
+}
 
 async function boot() {
   performance.mark('ploofy-boot')
@@ -48,7 +61,7 @@ async function boot() {
   const TITLE = new THREE.Vector3(-40, 0, -22)
   const title = new THREE.Group()
   title.position.copy(TITLE)
-  const word = new Text3D('PLOOFY', {font: 'display', size: 3.4, align: 'center', valign: 'bottom', color: 0xeef1ff, side: 0x3b4cc4, stagger: 0.7, reveal: 0, scatter: 4})
+  const word = new Text3D('PLOOFY', {font: 'display', size: 3.4, align: 'center', valign: 'bottom', color: 0xeef0f2, side: 0x3a7d6c, stagger: 0.7, reveal: 0, scatter: 4})
   word.position.set(0, 0.05, -2.4)
   const tagline = new Text3D('Commanded vs. measured, replayed in 3D', {font: 'body', size: 0.42, align: 'center', color: C.muted, reveal: 0})
   tagline.position.set(0, 0.03, 1.2)
@@ -62,9 +75,9 @@ async function boot() {
   const stage = turntable(3.6)
   stage.position.set(-4.6, 0, 3.2)
   hero.group.position.y = 0.42
-  const titlePool = lightPool(34, 18, 0x3d4cff, 0.6)
+  const titlePool = lightPool(34, 18, 0x3f8f7b, 0.6)
   titlePool.position.z = 0.6
-  const titleGlow = glowCard(26, 8, 0x5161ff, 0.45)
+  const titleGlow = glowCard(26, 8, 0x4f9c87, 0.45)
   titleGlow.position.set(0, 1.8, -3)
   titleGlow.visible = fakeGlow
   title.add(titlePool, titleGlow, stage, word, tagline, hero.group)
@@ -86,22 +99,18 @@ async function boot() {
     robot.group.add(contactShadow(1.6, 1.3, q.shadows ? 0.4 : 0.65))
     const wall = chartWall(frames, events, {width: 14, height: 3.4, glow: fakeGlow})
     wall.group.position.set(0, 0.25, -2.8)
-    const note = new Text3D('', {font: 'display', size: 0.46, align: 'center', color: 0xffb27f, emissive: true, flip: false})
-    const readout = new Text3D('', {size: 0.24, align: 'center', valign: 'bottom', color: 0xdfe4ff, flip: false})
-    // A dark plate behind the live numbers keeps them readable over the chart behind.
-    const plate = glassCard({bar: false, fill: 0.86})
-    plate.renderOrder = 2
-    // Hidden until the lane's numbers are showing, so an idle lane never draws an empty plate.
-    plate.visible = false
-    readout.add(plate)
+    const note = new Text3D('', {font: 'display', size: 0.46, align: 'center', color: 0xf0c08a, emissive: true, flip: false})
+    // Live numbers above the robot. A flat label redraws a small texture when a value changes,
+    // instead of rebuilding extruded glyphs every frame, which made the runs stutter.
+    const readout = new Label('', {size: 0.24})
     const ring = pulseRing()
     ring.position.y = 0.05
-    const pool = lightPool(24, 10, 0x3d4cff, 0.45)
+    const pool = lightPool(24, 10, 0x3f8f7b, 0.45)
     pool.position.set(0, -0.3, -0.6)
     // A big check-engine light over each run; it lights while an alert is active.
     const engine = checkEngineLight(1.15)
     engine.position.set(-8.9, 3.2, -2.6)
-    const noteGlow = glowCard(8, 2, 0xff8a3d, 0.55)
+    const noteGlow = glowCard(8, 2, 0xe8ac6c, 0.55)
     noteGlow.position.z = -0.05
     note.add(noteGlow)
     noteGlow.visible = fakeGlow
@@ -136,14 +145,13 @@ async function boot() {
     l.noteGlow.visible = fakeGlow && l.note.text !== ''
     const gap = s.observed === null ? null : s.expected - s.observed
     const sep = portrait ? '\n' : '   ·   '
-    l.readout.set(s.observed === null
-      ? 'Expected ' + s.expected.toFixed(2) + ' m' + sep + 'observed unknown'
-      : 'Expected ' + s.expected.toFixed(2) + ' m' + sep + 'observed ' + s.observed.toFixed(2) + ' m' + (gap > 0.3 ? sep + 'gap ' + gap.toFixed(2) + ' m' : '')
-        + (active ? (portrait ? '   ·   ' : sep) + s.frame.current_a.toFixed(1) + ' A' : ''))
+    // Values step with the 10 Hz samples, so the label changes at most ten times a second.
+    const f = l.frames[s.i], fo = f.observed, fg = fo === null ? null : f.expected - fo
+    l.readout.set(fo === null
+      ? 'Expected ' + f.expected.toFixed(2) + ' m' + sep + 'observed unknown'
+      : 'Expected ' + f.expected.toFixed(2) + ' m' + sep + 'observed ' + fo.toFixed(2) + ' m' + (fg > 0.3 ? sep + 'gap ' + fg.toFixed(2) + ' m' : '')
+        + (active ? (portrait ? '   ·   ' : sep) + f.current_a.toFixed(1) + ' A' : ''))
     l.readout.position.set(x, 2.3, 0.4)
-    l.readout.children.at(-1).userData.size(l.readout.width + 0.5, l.readout.height + 0.32)
-    l.readout.children.at(-1).position.set(0, l.readout.height / 2 - 0.08, -0.06)
-    l.readout.children.at(-1).visible = l.readout.width > 0
     l.note.position.y = 2.75 + l.readout.height
     l.x = x
     return {s, active}
@@ -197,11 +205,10 @@ async function boot() {
     const target = new THREE.WebGLRenderTarget(1, 1, {type: THREE.HalfFloatType, samples: Math.min(4, renderer.capabilities.maxSamples || 0)})
     composer = new THREE.EffectComposer(renderer, target)
     composer.addPass(new THREE.RenderPass(scene, camera))
-    composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.45, 0.88))
-    // Large screens also get a gentle depth of field and a vignette. Phones never build these.
+    composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.32, 0.4, 0.9))
+    // Large screens also get a gentle vignette. Phones never build it. (Depth of field was dropped:
+    // it drew the whole scene a second time every frame and made laptops stutter.)
     if (q.extras) {
-      bokeh = new THREE.BokehPass(scene, camera, {focus: 20, aperture: 0.0009, maxblur: 0.005})
-      composer.addPass(bokeh)
       composer.addPass(new THREE.ShaderPass({
         uniforms: {tDiffuse: {value: null}},
         vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
@@ -218,7 +225,7 @@ async function boot() {
   hud.environmentIntensity = 0.18
   const hudCam = new THREE.PerspectiveCamera(35, 1, 0.1, 50)
   hudCam.position.z = 10
-  hud.add(new THREE.HemisphereLight(0xb8c2ff, 0x10162e, 1.3))
+  hud.add(new THREE.HemisphereLight(0xc4ccd4, 0x12161c, 1.3))
   const hl = new THREE.DirectionalLight(0xffffff, 2.2)
   hl.position.set(-3, 4, 6)
   hud.add(hl)
@@ -243,7 +250,7 @@ async function boot() {
   const logo = makeRobot({halo: false})
   logo.group.scale.setScalar(0.32)
   logo.group.rotation.set(0.35, -0.9, 0)
-  const brandText = new Text3D('Ploofy', {font: 'display', size: 0.34, valign: 'middle', color: 0xeef1ff, side: 0x3b4cc4})
+  const brandText = new Text3D('Ploofy', {font: 'display', size: 0.34, valign: 'middle', color: 0xeef0f2, side: 0x3a7d6c})
   brandText.position.x = 0.42
   brand.add(logo.group, brandText)
   const hudButtons = []
@@ -253,13 +260,13 @@ async function boot() {
   const chapter = new THREE.Group()
   // Chapter text slides up and fades in as whole lines, so letters never cross each other mid-change.
   const kicker = new Text3D('', {size: 0.15, color: C.orange, flip: false, stagger: 0.15})
-  const head = new Text3D('', {font: 'display', size: 0.4, color: 0xf1f3ff, side: 0x4352d6, lineHeight: 1.08, flip: false, stagger: 0.15})
-  const sub = new Text3D('', {size: 0.155, color: 0xb4bde3, lineHeight: 1.5, flip: false, stagger: 0.1})
+  const head = new Text3D('', {font: 'display', size: 0.4, color: 0xf2f4f5, side: 0x3f8f7b, lineHeight: 1.08, flip: false, stagger: 0.15})
+  const sub = new Text3D('', {size: 0.155, color: 0xb7c0c9, lineHeight: 1.5, flip: false, stagger: 0.1})
   // Chapter text sits on a glass card with a large chapter number.
   const card = glassCard()
   card.position.z = -0.08
-  const num = new Text3D('', {font: 'display', size: 0.5, align: 'right', color: NEON.cyan, side: 0x1c5a7a, emissive: true, flip: false})
-  const numOf = new Text3D('', {size: 0.13, align: 'right', color: 0x9aa6cc})
+  const num = new Text3D('', {font: 'display', size: 0.5, align: 'right', color: NEON.cyan, side: 0x1f4f48, emissive: true, flip: false})
+  const numOf = new Text3D('', {size: 0.13, align: 'right', color: 0x9da7b3})
   chapter.add(card, kicker, head, sub, num, numOf)
   const pills = new THREE.Group()
   const pillBtns = []
@@ -275,7 +282,7 @@ async function boot() {
       sub: 'At 6 s the wheels stop while the command holds at 1 m/s and current climbs to about 4.6 A. The gap never closes.', dur: 12, lane: 'motor-stall', sim: [3, 15]},
     {name: 'Blind spot', kicker: 'Missing encoder run', head: 'Know when the data goes dark.',
       sub: 'From 6 s to 10 s the encoder reports nothing. Ploofy marks the position as unknown instead of guessing.', dur: 10, lane: 'missing-encoder', sim: [4, 14]},
-    {name: 'Replay', kicker: 'Diagnostics · click any control to take over', head: 'Replay any run.',
+    {name: HANDOFF ? 'Explore' : 'Replay', kicker: 'Diagnostics · click any control to take over', head: 'Replay any run.',
       sub: 'Click any control to take over: switch runs, drag the timeline, jump to an alert or import your own v1 log.', dur: 36, deck: true}
   ]
   ACTS.forEach((a, k) => {
@@ -291,6 +298,11 @@ async function boot() {
 
   let act = 0, actT = 0, filmPaused = motion.reduced, held = false, trans = null, booted = false
   function setAct(k) {
+    // In the intro, the last chapter is the workstation itself.
+    if (HANDOFF) {
+      k = Math.max(0, k)
+      if (k >= ACTS.length - 1) { handoff(); return }
+    }
     act = (k + ACTS.length) % ACTS.length
     actT = 0
     const a = ACTS[act]
@@ -642,6 +654,17 @@ async function boot() {
     }
   }
   performance.mark('ploofy-built')
+  // Build every shader once, shortly after the opening, so later chapters don't hitch the first
+  // time their objects come on screen. Hidden objects are shown just for the compile call.
+  const warmShaders = () => {
+    for (const [sc, cm] of [[scene, camera], [hud, hudCam]]) {
+      const hidden = []
+      sc.traverse(o => { if (!o.visible) { hidden.push(o); o.visible = true } })
+      try { (renderer.compileAsync ? renderer.compileAsync(sc, cm) : renderer.compile(sc, cm))?.catch?.(() => {}) } catch {}
+      for (const o of hidden) o.visible = false
+    }
+  }
+  if (!fixed) setTimeout(() => (window.requestIdleCallback ?? setTimeout)(warmShaders), 1800)
   if (!fixed) requestAnimationFrame(frame)
   document.documentElement.classList.add('ready')
 
@@ -650,7 +673,18 @@ async function boot() {
     get act() { return act }, get filmPaused() { return filmPaused }, get state() { return deck.state },
     goAct, toggleFilm,
     // Integration point for the model/backend: show any v1 log, optionally with the backend's own {frames, events}.
-    loadLog: (log, {label = 'Model output', result} = {}) => { goAct(ACTS.length - 1); deck.takeControl(); deck.load(log, 'import', label, result) },
+    loadLog: (log, {label = 'Model output', result} = {}) => {
+      // On the intro page the workstation does the replay, so the log goes along with the hand-off.
+      if (HANDOFF) {
+        try { sessionStorage.setItem('ploofy-pending-log', JSON.stringify({log, options: {label, result}})) }
+        catch {
+          window.alert('Could not transfer this log to the workstation. Open the workstation and import the original file there.')
+          return false
+        }
+        handoff(); return true
+      }
+      goAct(ACTS.length - 1); deck.takeControl(); deck.load(log, 'import', label, result)
+    },
     // Capture mode (?capture=fps) renders one fixed step per call, for frame-accurate recordings.
     tick: () => frame(performance.now()),
     // Screen positions of the deck's buttons, for scripted clicks.

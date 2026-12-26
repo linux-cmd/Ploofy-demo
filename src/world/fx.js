@@ -23,7 +23,7 @@ const softLight = () => radial('light', [[0, 'rgba(255,255,255,1)'], [0.35, 'rgb
 const softDark = () => radial('dark', [[0, 'rgba(0,0,0,.95)'], [0.45, 'rgba(0,0,0,.55)'], [1, 'rgba(0,0,0,0)']])
 
 // A pool of coloured light on the floor.
-export function lightPool(w, d, color = 0x3d4cff, opacity = 0.5) {
+export function lightPool(w, d, color = 0x3f8f7b, opacity = 0.5) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({
     map: softLight(), color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false}))
   m.rotation.x = -Math.PI / 2
@@ -60,8 +60,8 @@ export function glowSprite(color, size, opacity = 0.8) {
 export function makeSky() {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(240, 32, 16), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: {uTime: fxTime, uTop: {value: new THREE.Color(0x03050d)}, uMid: {value: new THREE.Color(palette.bg)},
-      uHorizon: {value: new THREE.Color(0x3a2a9e)}, uNebula: {value: new THREE.Color(0xb03fd0)}, uCyan: {value: new THREE.Color(0x1aa6c8)}},
+    uniforms: {uTime: fxTime, uTop: {value: new THREE.Color(0x07090c)}, uMid: {value: new THREE.Color(palette.bg)},
+      uHorizon: {value: new THREE.Color(0x1d3a38)}, uNebula: {value: new THREE.Color(0x262b3d)}, uCyan: {value: new THREE.Color(0x3d8f7a)}},
     vertexShader: 'varying vec3 vD;void main(){vD=normalize(position);vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=p.xyww;}',
     fragmentShader: `uniform float uTime;uniform vec3 uTop,uMid,uHorizon,uNebula,uCyan;varying vec3 vD;
       void main(){float y=vD.y;
@@ -88,7 +88,7 @@ export function starLayers(count) {
     }
     const geo = new THREE.BufferGeometry()
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
-    const pts = new THREE.Points(geo, new THREE.PointsMaterial({color: k === 2 ? 0xffffff : 0xaab6ff, size, sizeAttenuation: false,
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({color: k === 2 ? 0xffffff : 0xb3bcc6, size, sizeAttenuation: false,
       transparent: true, opacity: 0.55 + k * 0.15, depthWrite: false, fog: false}))
     pts.userData.spin = spin
     group.add(pts)
@@ -103,7 +103,7 @@ export function sparks(max = 40) {
   const pos = new Float32Array(max * 3), vel = new Float32Array(max * 3), life = new Float32Array(max)
   const geo = new THREE.BufferGeometry()
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
-  const pts = new THREE.Points(geo, new THREE.PointsMaterial({color: 0xffb15c, size: 0.07, transparent: true, depthWrite: false,
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({color: 0xe8ac6c, size: 0.07, transparent: true, depthWrite: false,
     blending: THREE.AdditiveBlending, toneMapped: false}))
   pts.frustumCulled = false
   let next = 0
@@ -140,9 +140,9 @@ export function sweep(count = 90) {
   }
   const geo = new THREE.BufferGeometry()
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
-  const pts = new THREE.Points(geo, new THREE.PointsMaterial({color: 0xbfc8ff, size: 0.06, transparent: true, depthWrite: false,
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({color: 0xc4ccd4, size: 0.06, transparent: true, depthWrite: false,
     blending: THREE.AdditiveBlending, toneMapped: false}))
-  const band = glowCard(1.6, 12, 0x5b6bff, 0.35)
+  const band = glowCard(1.6, 12, 0x5fb39b, 0.35)
   band.rotation.z = -0.34
   const group = new THREE.Group()
   group.add(pts, band)
@@ -164,7 +164,7 @@ export function sweep(count = 90) {
 }
 
 // Holographic overlay for glass panels: thin moving scan lines and a slow bright sweep.
-export function scanOverlay(w, h, color = 0x6f7dff) {
+export function scanOverlay(w, h, color = 0x70d0b1) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     uniforms: {uTime: fxTime, uColor: {value: new THREE.Color(color)}, uH: {value: h}},

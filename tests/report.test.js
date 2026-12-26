@@ -78,7 +78,7 @@ test('CLI exits nonzero without a partial report for bad input', t => {
 })
 
 test('browser entry modules parse even when Playwright is not installed', () => {
-  for (const path of ['src/ui.js','src/world/main.js','src/world/deck.js']) {
+  for (const path of ['src/ui.js','src/world/main.js','src/world/deck.js','src/workspace.js','src/workspace3d.js']) {
     const r = spawnSync(process.execPath, ['--check',path], {encoding:'utf8'})
     assert.equal(r.status, 0, r.stderr)
   }

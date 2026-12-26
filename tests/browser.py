@@ -45,14 +45,14 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.route("**/*", local_only)
 
-    # The film: one canvas, nothing else visible.
-    page.goto(URL)
+    # The film: its original canvas and a native workspace exit.
+    page.goto(URL + "film.html")
     wait(page, "!!window.ploofy")
     visible = page.evaluate("""[...document.body.querySelectorAll('*')].filter(e => {
         const r = e.getBoundingClientRect(), s = getComputedStyle(e)
         return r.width > 2 && r.height > 2 && s.visibility !== 'hidden' && s.display !== 'none'
     }).map(e => e.id || e.tagName)""")
-    assert visible == ["world"], visible
+    assert visible == ["workspace-link", "world"], visible
     assert page.evaluate("ploofy.act") == 0
     page.evaluate("ploofy.goAct(2)")
     expect(page.locator("#live")).to_contain_text("Catch a stall")

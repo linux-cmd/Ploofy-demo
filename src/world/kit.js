@@ -5,18 +5,18 @@ import {fxTime, scanOverlay} from './fx.js'
 import {gate} from './bold.js'
 
 export const C = {
-  ink: 0xe8ecff, muted: 0x9aa6cc, dim: 0x6b779e, blue: 0x7d8bff, purple: 0xc08bff, orange: 0xff8a3d, green: 0x2fd39a, red: 0xff6b5c
+  ink: 0xe8ebee, muted: 0x9da7b3, dim: 0x717d8b, blue: 0x70d0b1, purple: 0xa7a4e6, orange: 0xe8ac6c, green: 0x70d0b1, red: 0xe07a6a
 }
 
 // Rounded glass slab used behind panels and as button bodies.
-export function slab(w, h, d = 0.12, color = 0x141c3c, opacity = 0.78) {
+export function slab(w, h, d = 0.12, color = 0x151920, opacity = 0.78) {
   const m = new THREE.Mesh(new THREE.RoundedBoxGeometry(w, h, d, 6, Math.min(w, h, d * 4) * 0.22),
     new THREE.MeshPhysicalMaterial({color, roughness: 0.18, metalness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.25, transparent: opacity < 1, opacity}))
   m.receiveShadow = true
   return m
 }
 
-export function edgeGlow(w, h, color = 0x3a49b8, opacity = 0.9) {
+export function edgeGlow(w, h, color = 0x3a7d6c, opacity = 0.9) {
   const g = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(w, h)),
     new THREE.LineBasicMaterial({color, transparent: true, opacity}))
   return g
@@ -30,7 +30,7 @@ export class Button extends THREE.Group {
     const width = w ?? this.label.width + size * 2.6
     this.w = width
     this.h = h
-    this.body = slab(width, h, 0.22, 0x1a2350, 0.92)
+    this.body = slab(width, h, 0.22, 0x1b2027, 0.92)
     this.body.userData.button = this
     this.rim = new THREE.Mesh(new THREE.RoundedBoxGeometry(width + 0.04, h + 0.04, 0.12, 4, h * 0.3),
       new THREE.MeshBasicMaterial({color: accent, transparent: true, opacity: 0.0, toneMapped: false}))
@@ -49,7 +49,7 @@ export class Button extends THREE.Group {
     this.hover += (goal - this.hover) * Math.min(1, dt * 12)
     this.position.z = (this.baseZ ??= this.position.z) + this.hover * 0.12 + (this.active ? 0.06 : 0)
     this.rim.material.opacity = this.active ? 0.95 : this.hover * 0.6
-    this.body.material.color.set(this.active ? 0x2a37a8 : 0x1a2350).lerp(new THREE.Color(0x26307a), this.hover * 0.5)
+    this.body.material.color.set(this.active ? 0x24443b : 0x1b2027).lerp(new THREE.Color(0x262d36), this.hover * 0.5)
   }
 }
 
@@ -59,12 +59,12 @@ export function lane3d({length = 14, metres = 14, step = 2, width = 1.6, label, 
   const x0 = -length / 2, toX = m => x0 + m * length / metres
   // A raised road: a dark deck with neon edges on top and a lit stripe down each side.
   const strip = new THREE.Mesh(new THREE.BoxGeometry(length + 1.8, 0.32, width + 0.16),
-    new THREE.MeshStandardMaterial({color: 0x0c1230, roughness: 0.4, metalness: 0.55}))
+    new THREE.MeshStandardMaterial({color: 0x0f1318, roughness: 0.4, metalness: 0.55}))
   strip.position.y = -0.16
   strip.receiveShadow = true
   group.add(strip)
-  const edge = new THREE.MeshBasicMaterial({color: new THREE.Color(0x3fe6ff).multiplyScalar(1.5), toneMapped: false})
-  const side = new THREE.MeshBasicMaterial({color: new THREE.Color(0xff4fd8).multiplyScalar(1.3), toneMapped: false})
+  const edge = new THREE.MeshBasicMaterial({color: new THREE.Color(0x70d0b1).multiplyScalar(1.5), toneMapped: false})
+  const side = new THREE.MeshBasicMaterial({color: 0x1f2a30})
   for (const z of [-1, 1]) {
     const e = new THREE.Mesh(new THREE.BoxGeometry(length + 1.8, 0.04, 0.05), edge)
     e.position.set(0, 0.01, z * (width / 2 + 0.06))
@@ -73,18 +73,18 @@ export function lane3d({length = 14, metres = 14, step = 2, width = 1.6, label, 
     group.add(e, s)
   }
   if (gates) {
-    const start = gate(width + 0.3, 0x3fe6ff), finish = gate(width + 0.3, 0xff4fd8)
+    const start = gate(width + 0.3, 0x70d0b1), finish = gate(width + 0.3, 0x9da7b3)
     start.position.x = x0 - 0.7
     finish.position.x = -x0 + 0.7
     group.add(start, finish)
   }
-  const dashMat = new THREE.MeshBasicMaterial({color: 0x45528a})
+  const dashMat = new THREE.MeshBasicMaterial({color: 0x4a5561})
   for (let x = x0 - 0.6; x < -x0 + 0.6; x += 0.42) {
     const d = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.012, 0.03), dashMat)
     d.position.set(x, 0.015, 0)
     group.add(d)
   }
-  const tickMat = new THREE.MeshBasicMaterial({color: 0x6b779e})
+  const tickMat = new THREE.MeshBasicMaterial({color: 0x717d8b})
   for (let m = 0; m <= metres + 1e-9; m += step) {
     const tk = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.26), tickMat)
     tk.position.set(toX(m), 0.02, labelSide * (width / 2 - 0.13))
@@ -116,7 +116,7 @@ export function lane3d({length = 14, metres = 14, step = 2, width = 1.6, label, 
     update(expected, observed, lastKnown) {
       const end = observed ?? lastKnown ?? 0
       set(trail, toX(0), toX(end))
-      trailMat.color.set(observed === null ? 0x4a557c : palette.blue).multiplyScalar(observed === null ? 1 : 1.5)
+      trailMat.color.set(observed === null ? 0x545f6b : palette.blue).multiplyScalar(observed === null ? 1 : 1.5)
       set(gap, toX(end), toX(expected))
       gap.visible = gap.visible && expected - end > 0.08
       gapMat.opacity = observed === null ? 0.35 : 1
@@ -170,7 +170,7 @@ export function ribbon(frames, key, {width, height, max, color, radius = 0.035, 
 // Chart wall: speed above, current below, alert bands and a time cursor.
 export function chartWall(frames, events, {width = 12, height = 3.2, labels = true, labelsAbove = false, glow = false} = {}) {
   const group = new THREE.Group()
-  const back = slab(width + 0.8, height + 0.7, 0.08, 0x0d1430, 0.82)
+  const back = slab(width + 0.8, height + 0.7, 0.08, 0x10141a, 0.82)
   back.position.set(0, height / 2, -0.12)
   const scan = scanOverlay(width + 0.6, height + 0.5)
   scan.position.set(0, height / 2, -0.07)
@@ -194,13 +194,13 @@ export function chartWall(frames, events, {width = 12, height = 3.2, labels = tr
     group.add(band)
     return {e, band, edgeMat}
   })
-  const gridMat = new THREE.MeshBasicMaterial({color: 0x26305a})
+  const gridMat = new THREE.MeshBasicMaterial({color: 0x2a313b})
   for (const y of [0.2, 0.2 + half, height / 2 + 0.25, height / 2 + 0.25 + half]) {
     const l = new THREE.Mesh(new THREE.BoxGeometry(width, 0.012, 0.012), gridMat)
     l.position.set(0, y, 0)
     group.add(l)
   }
-  const expected = ribbon(frames, 'expected_mps', {width, height: half, max: speedMax, color: 0x8a95b8, radius: 0.018})
+  const expected = ribbon(frames, 'expected_mps', {width, height: half, max: speedMax, color: 0x8b96a3, radius: 0.018})
   const speed = ribbon(frames, 'encoder_mps', {width, height: half, max: speedMax, color: C.blue, halo: glow})
   const amps = ribbon(frames, 'current_a', {width, height: half, max: ampMax, color: C.purple, halo: glow})
   expected.group.position.set(0, height / 2 + 0.25, 0.02)
@@ -262,7 +262,7 @@ export function pulseRing(color = C.orange) {
 export function chartPanel(frames, events, {width = 10, height = 4, compact = false} = {}) {
   const group = new THREE.Group()
   const n = frames.length, x = i => -width / 2 + width * i / (n - 1)
-  const back = slab(width + (compact ? 0.7 : 1.5), height + 1.0, 0.08, 0x0b1129, 0.9)
+  const back = slab(width + (compact ? 0.7 : 1.5), height + 1.0, 0.08, 0x0d1116, 0.9)
   back.position.set(compact ? 0 : -0.35, height / 2 + 0.05, -0.12)
   group.add(back)
   const speedMax = Math.max(1, Math.ceil(Math.max(...frames.map(f => Math.max(f.expected_mps, f.encoder_mps ?? 0))) * 2) / 2)
@@ -272,9 +272,9 @@ export function chartPanel(frames, events, {width = 10, height = 4, compact = fa
   const ampY = base, spdY = base + plotH + midRow
   const ts = compact ? 0.2 : 0.22
   // Plot frames: a faint fill and grid lines at 0, half and max.
-  const gridMat = new THREE.MeshBasicMaterial({color: 0x222b55})
+  const gridMat = new THREE.MeshBasicMaterial({color: 0x252c35})
   for (const y0 of [ampY, spdY]) {
-    const fill = new THREE.Mesh(new THREE.PlaneGeometry(width, plotH), new THREE.MeshBasicMaterial({color: 0x111a3d, transparent: true, opacity: 0.6, depthWrite: false}))
+    const fill = new THREE.Mesh(new THREE.PlaneGeometry(width, plotH), new THREE.MeshBasicMaterial({color: 0x14191f, transparent: true, opacity: 0.6, depthWrite: false}))
     fill.position.set(0, y0 + plotH / 2, -0.06)
     group.add(fill)
     for (const k of [0, 0.5, 1]) {
@@ -294,9 +294,9 @@ export function chartPanel(frames, events, {width = 10, height = 4, compact = fa
     group.add(band, edge)
     return {e, band, edgeMat}
   })
-  const expected = ribbon(frames, 'expected_mps', {width, height: plotH, max: speedMax, color: 0x9aa4c8, radius: 0.022})
-  const speed = ribbon(frames, 'encoder_mps', {width, height: plotH, max: speedMax, color: 0x3fe6ff, radius: 0.04})
-  const amps = ribbon(frames, 'current_a', {width, height: plotH, max: ampMax, color: 0xff6ad5, radius: 0.04})
+  const expected = ribbon(frames, 'expected_mps', {width, height: plotH, max: speedMax, color: 0x9da7b3, radius: 0.022})
+  const speed = ribbon(frames, 'encoder_mps', {width, height: plotH, max: speedMax, color: 0x70d0b1, radius: 0.04})
+  const amps = ribbon(frames, 'current_a', {width, height: plotH, max: ampMax, color: 0xa7a4e6, radius: 0.04})
   expected.group.position.set(0, spdY, 0.02)
   speed.group.position.set(0, spdY, 0.05)
   amps.group.position.set(0, ampY, 0.05)
@@ -305,7 +305,7 @@ export function chartPanel(frames, events, {width = 10, height = 4, compact = fa
   const label = (t, px, py, o = {}) => { const tx = new Text3D(t, {size: ts, color: C.muted, flip: false, ...o}); tx.position.set(px, py, 0.05); group.add(tx); return tx }
   label('Speed (m/s)', -width / 2, spdY + plotH + titleRow - 0.08, {color: C.ink})
   label('Motor current (A)', -width / 2, ampY + plotH + midRow - 0.1, {color: C.ink})
-  const legend = [['Commanded', 0x9aa4c8], ['Measured', 0x3fe6ff]]
+  const legend = [['Commanded', 0x9da7b3], ['Measured', 0x70d0b1]]
   let lx = width / 2
   for (const [t, c] of legend.reverse()) {
     const tx = label(t, lx, spdY + plotH + titleRow - 0.08, {align: 'right', size: ts * 0.9, color: c})
@@ -343,4 +343,66 @@ export function chartPanel(frames, events, {width = 10, height = 4, compact = fa
     dotS.position.set(x(i), spdY + plotH * Math.min(1, (f.encoder_mps ?? 0) / speedMax), 0.08)
     dotA.position.set(x(i), ampY + plotH * Math.min(1, f.current_a / ampMax), 0.08)
   }}
+}
+
+// Live text that changes many times a second (readouts, timers). Drawn into a small canvas texture
+// on a flat plane, so a new value costs one texture update instead of rebuilding extruded glyphs.
+export class Label extends THREE.Mesh {
+  constructor(text = '', {size = 0.24, color = '#e8ebee', panel = 'rgba(14,17,22,0.88)', border = 'rgba(112,208,177,0.35)', pad = 0.16, align = 'center', valign = 'bottom', weight = 600} = {}) {
+    const canvas = document.createElement('canvas')
+    const tex = new THREE.CanvasTexture(canvas)
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.minFilter = THREE.LinearFilter
+    tex.generateMipmaps = false
+    // The plane's origin follows align and valign, like Text3D, so either can sit in the same spot.
+    const geo = new THREE.PlaneGeometry(1, 1).translate(align === 'left' ? 0.5 : align === 'right' ? -0.5 : 0, valign === 'top' ? -0.5 : valign === 'bottom' ? 0.5 : 0, 0)
+    super(geo, new THREE.MeshBasicMaterial({map: tex, transparent: true, depthWrite: false, toneMapped: false}))
+    this.renderOrder = 3
+    this.canvas = canvas
+    this.ctx = canvas.getContext('2d')
+    this.tex = tex
+    this.opts = {size, color, panel, border, pad, align, valign, weight}
+    this.text = null
+    this.width = this.height = 0
+    this.set(text)
+  }
+  set(text) {
+    text = String(text)
+    if (text === this.text) return this
+    this.text = text
+    const {size, color, panel, border, pad, align, valign, weight} = this.opts
+    const px = 64, lines = text ? text.split('\n') : []
+    const font = `${weight} ${px}px ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace`
+    const ctx = this.ctx
+    ctx.font = font
+    const tw = Math.max(1, ...lines.map(l => ctx.measureText(l).width)), lh = px * 1.3
+    const padPx = pad / size * px
+    const w = Math.ceil(tw + padPx * 2), h = Math.ceil(lines.length * lh + padPx * 1.4)
+    // Keep the canvas from shrinking every time, so a texture of the same size is reused.
+    if (this.canvas.width < w || this.canvas.height < h) {
+      this.canvas.width = Math.max(this.canvas.width, Math.ceil(w / 64) * 64)
+      this.canvas.height = Math.max(this.canvas.height, Math.ceil(h / 32) * 32)
+      this.tex.dispose()
+    }
+    const cw = this.canvas.width, ch = this.canvas.height
+    ctx.clearRect(0, 0, cw, ch)
+    if (lines.length) {
+      const r = Math.min(h / 2, px * 0.45)
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(1, 1, w - 2, h - 2, r) : ctx.rect(1, 1, w - 2, h - 2)
+      if (panel) { ctx.fillStyle = panel; ctx.fill() }
+      if (border) { ctx.lineWidth = 2; ctx.strokeStyle = border; ctx.stroke() }
+      ctx.font = font; ctx.fillStyle = color; ctx.textBaseline = 'middle'; ctx.textAlign = align === 'center' ? 'center' : 'left'
+      lines.forEach((l, k) => ctx.fillText(l, align === 'center' ? w / 2 : padPx, padPx * 0.7 + lh * (k + 0.5)))
+    }
+    this.tex.needsUpdate = true
+    // Show only the part of the canvas in use, at a world size that matches the text size.
+    this.tex.repeat.set(w / cw, h / ch)
+    this.tex.offset.set(0, 1 - h / ch)
+    const k = size / px
+    this.width = lines.length ? w * k : 0
+    this.height = lines.length ? h * k : 0
+    this.scale.set(Math.max(this.width, 1e-4), Math.max(this.height, 1e-4), 1)
+    this.visible = lines.length > 0
+    return this
+  }
 }

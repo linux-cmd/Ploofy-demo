@@ -1,5 +1,15 @@
 /* The page is one WebGL canvas. Everything visible is drawn in 3D. */
-html,body{margin:0;height:100%;background:#060a17;overflow:hidden}
+html,body{margin:0;height:100%;background:#0e1116;overflow:hidden}
 #world{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none;outline:none;cursor:grab}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-noscript a{color:#b3bcff;font:16px system-ui;position:fixed;inset:45% 0 auto;text-align:center}
+noscript a{color:#a8e8d0;font:16px system-ui;position:fixed;inset:45% 0 auto;text-align:center}
+
+#workspace-link{position:fixed;z-index:10;left:4%;top:10%;display:inline-flex;align-items:center;gap:6px;color:#e8ebee;background:rgba(21,25,32,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(112,208,177,.45);border-radius:999px;padding:7px 14px;font:600 13px/1.2 "Segoe UI Variable","Segoe UI",system-ui,sans-serif;text-decoration:none;transition:background .2s,border-color .2s}
+#workspace-link:hover{background:rgba(36,68,59,.9);border-color:#70d0b1}
+#workspace-link:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:660px){#workspace-link{top:6%;left:4%;font-size:11px}}
+
+/* The intro fades out and the workstation fades in, as one move. */
+canvas{transition:opacity .6s ease}
+.leaving canvas,.leaving #workspace-link{opacity:0}
+@media (prefers-reduced-motion:reduce){canvas{transition:none}}

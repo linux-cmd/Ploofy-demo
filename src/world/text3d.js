@@ -106,7 +106,7 @@ function animate(material, uniforms) {
 }
 
 export class Text3D extends THREE.Group {
-  constructor(text = '', {font = 'body', size = 0.3, color = 0xe8ecff, side, align = 'left', valign = 'top', maxWidth = Infinity,
+  constructor(text = '', {font = 'body', size = 0.3, color = 0xe8ebee, side, align = 'left', valign = 'top', maxWidth = Infinity,
     lineHeight = 1.3, stagger = 0.6, emissive = false, reveal = 1, scatter = 0, flip = true} = {}) {
     super()
     this.opts = {font, size, align, valign, maxWidth, lineHeight}

@@ -5,7 +5,7 @@ import {analyze, findings} from '../analyze.js'
 import {formatReport} from '../report.js'
 import {simulateRun, FAULTS} from '../sim.js'
 import {Text3D} from './text3d.js'
-import {C, Button, slab, lane3d, chartPanel, pulseRing} from './kit.js'
+import {C, Button, slab, lane3d, chartPanel, pulseRing, Label} from './kit.js'
 import {gauge, checkEngineLight, NEON} from './bold.js'
 
 const RUNS = [['normal', 'Normal'], ['motor-stall', 'Motor stall'], ['missing-encoder', 'Missing encoder']]
@@ -56,7 +56,7 @@ export function createDeck({onImport, onExport, onState}) {
   ghost.group.scale.setScalar(1.25)
   const ring = pulseRing()
   ring.position.y = 0.05
-  const note = new Text3D('', {font: 'display', size: 0.34, align: 'center', color: 0xffb27f, emissive: true})
+  const note = new Text3D('', {font: 'display', size: 0.34, align: 'center', color: 0xf0c08a, emissive: true})
   // The fault panel names the alert, so the floating note stays hidden here to keep the lane clear.
   note.visible = false
   ring.scale.setScalar(0.7)
@@ -69,7 +69,8 @@ export function createDeck({onImport, onExport, onState}) {
   readouts.add(readBack)
   const fields = [['Expected', C.muted], ['Observed', C.blue], ['Encoder speed', C.blue], ['Current', C.purple]].map(([label, color], k) => {
     const l = new Text3D(label, {size: 0.24, color: C.muted})
-    const v = new Text3D('', {font: 'display', size: 0.52, color})
+    // Values change with every sample, so they are flat labels rather than extruded text.
+    const v = new Label('', {size: 0.46, color: '#' + new THREE.Color(color).getHexString(), panel: null, border: null, pad: 0.02, align: 'left', valign: 'top'})
     readouts.add(l, v)
     return {l, v}
   })
@@ -93,9 +94,9 @@ export function createDeck({onImport, onExport, onState}) {
   const aBadge = new Text3D('', {size: 0.22, align: 'right', color: C.orange, ...T})
   const aTitle = new Text3D('', {font: 'display', size: 0.5, color: C.ink, maxWidth: 5.0, lineHeight: 1.05, ...T})
   const aWhatH = new Text3D('WHAT HAPPENED', {size: 0.17, color: C.dim, ...T})
-  const aDetail = new Text3D('', {size: 0.22, color: 0xd3d9f5, maxWidth: 5.0, lineHeight: 1.5, ...T})
+  const aDetail = new Text3D('', {size: 0.22, color: 0xcfd5db, maxWidth: 5.0, lineHeight: 1.5, ...T})
   const aCheckH = new Text3D('WHAT TO CHECK NEXT', {size: 0.17, color: C.dim, ...T})
-  const aCheck = new Text3D('', {size: 0.22, color: 0xd3d9f5, maxWidth: 5.0, lineHeight: 1.5, ...T})
+  const aCheck = new Text3D('', {size: 0.22, color: 0xcfd5db, maxWidth: 5.0, lineHeight: 1.5, ...T})
   const engine = checkEngineLight(0.62)
   engine.position.set(2.05, 3.3, 0.15)
   analysis.add(aHead, aBadge, aTitle, aWhatH, aDetail, aCheckH, aCheck, engine)
@@ -110,12 +111,12 @@ export function createDeck({onImport, onExport, onState}) {
   const playBtn = btn('Play', {w: 1.3, size: 0.24, h: 0.66, accent: C.green, onClick: () => { takeControl(); toggle() }})
   const resetBtn = btn('Restart', {size: 0.22, h: 0.66, onClick: () => { takeControl(); seek(0) }})
   const speedBtn = btn('1×', {w: 0.95, size: 0.24, h: 0.66, onClick: () => { takeControl(); rate = rate === 1 ? 2 : rate === 2 ? 0.5 : 1; speedBtn.setLabel(rate + '×') }})
-  const timeText = new Text3D('', {size: 0.22, color: C.ink})
+  const timeText = new Label('', {size: 0.22, panel: null, border: null, pad: 0.02, align: 'left', valign: 'top'})
   const track = new THREE.Group()
-  const trackBar = new THREE.Mesh(new THREE.BoxGeometry(1, 0.12, 0.1), new THREE.MeshStandardMaterial({color: 0x26305a, roughness: 0.4}))
+  const trackBar = new THREE.Mesh(new THREE.BoxGeometry(1, 0.12, 0.1), new THREE.MeshStandardMaterial({color: 0x2a313b, roughness: 0.4}))
   trackBar.userData.track = true
   const trackFill = new THREE.Mesh(new THREE.BoxGeometry(1, 0.13, 0.11), new THREE.MeshBasicMaterial({color: new THREE.Color(C.blue).multiplyScalar(1.2), toneMapped: false}))
-  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16), new THREE.MeshStandardMaterial({color: 0xffffff, emissive: 0x7d8bff, emissiveIntensity: 0.8, roughness: 0.2}))
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16), new THREE.MeshStandardMaterial({color: 0xffffff, emissive: 0x70d0b1, emissiveIntensity: 0.8, roughness: 0.2}))
   const bands = new THREE.Group()
   track.add(trackBar, bands, trackFill, knob)
   consoleG.add(playBtn, resetBtn, speedBtn, timeText, track)

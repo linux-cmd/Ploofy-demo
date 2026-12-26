@@ -2,20 +2,21 @@
 // finish gates, and the glass card behind the chapter text.
 import {THREE} from '../scene.js'
 import {Text3D} from './text3d.js'
+import {Label} from './kit.js'
 import {glowSprite, fxTime} from './fx.js'
 
-export const NEON = {cyan: 0x3fe6ff, magenta: 0xff4fd8, violet: 0x8a5cff, amber: 0xffb02e}
+export const NEON = {cyan: 0x70d0b1, magenta: 0xa7a4e6, violet: 0x7f8fa3, amber: 0xe8ac6c}
 const glowMat = (color, k = 1.6) => new THREE.MeshBasicMaterial({color: new THREE.Color(color).multiplyScalar(k), toneMapped: false})
 
 // A dark metal turntable with neon rings and light beams, for the robot on the title set.
 export function turntable(radius = 4.2) {
   const group = new THREE.Group()
-  const metal = new THREE.MeshStandardMaterial({color: 0x10162e, roughness: 0.5, metalness: 0.7})
+  const metal = new THREE.MeshStandardMaterial({color: 0x12161c, roughness: 0.5, metalness: 0.7})
   const base = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.06, 0.36, 96), metal)
   base.position.y = 0.18
   base.receiveShadow = base.castShadow = true
   const top = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.9, radius * 0.9, 0.06, 96),
-    new THREE.MeshStandardMaterial({color: 0x161f44, roughness: 0.55, metalness: 0.4}))
+    new THREE.MeshStandardMaterial({color: 0x171d24, roughness: 0.55, metalness: 0.4}))
   top.position.y = 0.39
   top.receiveShadow = true
   const spinner = new THREE.Group()
@@ -61,7 +62,7 @@ export function checkEngineLight(size = 1) {
   const group = new THREE.Group()
   engineGeo ??= new THREE.ExtrudeGeometry(engineShape(), {depth: 0.12, bevelEnabled: true, bevelThickness: 0.02, bevelSize: 0.015, bevelSegments: 2})
   const badge = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.14, 64),
-    new THREE.MeshStandardMaterial({color: 0x0b1024, roughness: 0.3, metalness: 0.6}))
+    new THREE.MeshStandardMaterial({color: 0x0d1115, roughness: 0.3, metalness: 0.6}))
   badge.rotation.x = Math.PI / 2
   const rimMat = new THREE.MeshBasicMaterial({color: 0x3a2a10, toneMapped: false})
   const rim = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.045, 10, 96), rimMat)
@@ -91,20 +92,20 @@ export function checkEngineLight(size = 1) {
 export function gauge({max, label, unit, color = NEON.cyan, ticks = 5, radius = 0.9}) {
   const group = new THREE.Group()
   const face = new THREE.Mesh(new THREE.CircleGeometry(radius, 64),
-    new THREE.MeshStandardMaterial({color: 0x0a0f24, roughness: 0.4, metalness: 0.5}))
-  const bezel = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.05, 10, 96), new THREE.MeshStandardMaterial({color: 0x39427a, roughness: 0.25, metalness: 0.8}))
+    new THREE.MeshStandardMaterial({color: 0x0c1014, roughness: 0.4, metalness: 0.5}))
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.05, 10, 96), new THREE.MeshStandardMaterial({color: 0x3c4550, roughness: 0.25, metalness: 0.8}))
   group.add(face, bezel)
   // Sweep runs from -135 to +135 degrees.
   const a0 = Math.PI * 1.25, sweep = Math.PI * 1.5
   const angle = v => a0 - sweep * Math.max(0, Math.min(1, v / max))
   group.userData.setMax = m => { max = m }
   const arc = new THREE.Mesh(new THREE.RingGeometry(radius * 0.8, radius * 0.86, 64, 1, a0 - sweep, sweep),
-    new THREE.MeshBasicMaterial({color: 0x232c5c}))
+    new THREE.MeshBasicMaterial({color: 0x252d36}))
   arc.position.z = 0.01
   const live = new THREE.Mesh(new THREE.RingGeometry(radius * 0.79, radius * 0.87, 64, 1, a0, 0.001), glowMat(color, 1.4))
   live.position.z = 0.015
   group.add(arc, live)
-  const tickMat = new THREE.MeshBasicMaterial({color: 0x8d97c8})
+  const tickMat = new THREE.MeshBasicMaterial({color: 0x9099a6})
   for (let k = 0; k <= ticks; k++) {
     const a = angle(max * k / ticks), t = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.14, 0.01), tickMat)
     t.position.set(Math.cos(a) * radius * 0.68, Math.sin(a) * radius * 0.68, 0.02)
@@ -120,16 +121,17 @@ export function gauge({max, label, unit, color = NEON.cyan, ticks = 5, radius = 
     group.add(pivot)
     return pivot
   }
-  const target = needle(0xdfe4ff, 0.03, radius * 0.72)
+  const target = needle(0xe2e6ea, 0.03, radius * 0.72)
   const hand = needle(color, 0.06, radius * 0.82)
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 24), new THREE.MeshStandardMaterial({color: 0xdfe4ff, metalness: 0.6, roughness: 0.3}))
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 24), new THREE.MeshStandardMaterial({color: 0xe2e6ea, metalness: 0.6, roughness: 0.3}))
   hub.rotation.x = Math.PI / 2
   hub.position.z = 0.07
   group.add(hub)
   // The reading sits in the open lower part of the dial; the name sits under the dial.
-  const title = new Text3D(label, {size: radius * 0.2, align: 'center', color: 0x9aa6cc, flip: false})
+  const title = new Text3D(label, {size: radius * 0.2, align: 'center', color: 0x9da7b3, flip: false})
   title.position.set(0, -radius - 0.12, 0.04)
-  const value = new Text3D('', {font: 'display', size: radius * 0.24, align: 'center', color, flip: false})
+  // The reading changes every sample, so it is a flat label rather than extruded text.
+  const value = new Label('', {size: radius * 0.22, color: '#' + new THREE.Color(color).getHexString(), panel: null, border: null, pad: 0.02, align: 'center', valign: 'middle'})
   value.position.set(0, -radius * 0.42, 0.06)
   group.add(title, value)
   let shown = 0, lastA = a0
@@ -154,7 +156,7 @@ export function gauge({max, label, unit, color = NEON.cyan, ticks = 5, radius = 
 // A gate across a lane: two posts and a lit beam.
 export function gate(width, color) {
   const group = new THREE.Group()
-  const post = new THREE.MeshStandardMaterial({color: 0x1a2350, roughness: 0.3, metalness: 0.7})
+  const post = new THREE.MeshStandardMaterial({color: 0x1b2027, roughness: 0.3, metalness: 0.7})
   for (const z of [-width / 2, width / 2]) {
     const p = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.9, 0.14), post)
     p.position.set(0, 0.95, z)
